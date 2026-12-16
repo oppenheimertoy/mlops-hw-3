@@ -1,0 +1,221 @@
+[
+  {
+    "memory": {
+      "vector_error": null,
+      "vector_candidates": 0,
+      "verified_memories": [],
+      "filtered_stale_or_deleted": 0
+    },
+    "status": "completed",
+    "history": {
+      "dropped_messages": 0,
+      "included_messages": 0,
+      "total_completed_messages": 0
+    },
+    "metrics": {
+      "status": "completed",
+      "retries": 0,
+      "ttft_ms": 712.22,
+      "cost_usd": 0.00070704,
+      "llm_calls": 1,
+      "error_code": null,
+      "tool_calls": 0,
+      "input_tokens": 2077,
+      "total_tokens": 2171,
+      "output_tokens": 94,
+      "config_version": "baseline-v1",
+      "llm_duration_ms": 3425.76,
+      "first_llm_ttft_ms": 617.98,
+      "local_overhead_ms": 94.34,
+      "tools_duration_ms": 0.0,
+      "total_duration_ms": 3520.1,
+      "retrieval_duration_ms": 49.54
+    },
+    "sources": [
+      {
+        "title": "Версии файлов",
+        "version": 1,
+        "document_id": "version_history"
+      },
+      {
+        "title": "Экспорт данных",
+        "version": 1,
+        "document_id": "export_data"
+      },
+      {
+        "title": "Оплата и возвраты",
+        "version": 1,
+        "document_id": "billing"
+      },
+      {
+        "title": "Данные для диагностики",
+        "version": 1,
+        "document_id": "account_security"
+      }
+    ],
+    "identity": {
+      "role": "user",
+      "user_id": "alice",
+      "tenant_id": "aurora"
+    },
+    "proposal": null,
+    "trace_id": "d99afa733ec74557a4af86e900326312",
+    "versions": {
+      "llm_mode": "openai_compatible",
+      "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+      "index_version": "multilingual-minilm-600-100-v1",
+      "config_version": "baseline-v1",
+      "corpus_version": "nimbusdesk-corpus-v1",
+      "prompt_version": "prompt-v2",
+      "retrieval_mode": "dense",
+      "agent_config_name": "baseline",
+      "tool_schema_version": "tools-v1"
+    },
+    "llm_calls": [
+      {
+        "step": 1,
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "status": "ok",
+        "retries": 0,
+        "cost_usd": 0.00070704,
+        "cost_basis": "estimated_gpu_time",
+        "duration_ms": 3425.76,
+        "llm_ttft_ms": 617.98,
+        "temperature": 0.0,
+        "input_tokens": 2077,
+        "output_tokens": 94,
+        "prompt_version": "prompt-v2",
+        "max_output_tokens": 600,
+        "token_count_source": "provider_usage",
+        "tool_calls_requested": []
+      }
+    ],
+    "namespace": "eval-baseline-a1-eval-03-80121f",
+    "error_code": null,
+    "request_id": "req_86072229ace442",
+    "started_at": "2026-12-14T21:23:49.422326+00:00",
+    "tool_calls": [],
+    "finished_at": "2026-12-14T21:23:52.942409+00:00",
+    "user_message": "Business сохраняет сто дней истории файла?",
+    "error_message": null,
+    "context_budget": {
+      "allocation_order": [
+        "system_prompt_and_tools",
+        "current_user_message",
+        "current_turn_tool_results",
+        "retrieved_knowledge_chunks",
+        "verified_user_memories",
+        "recent_completed_history"
+      ],
+      "max_input_tokens": 4096,
+      "chunks_tokens_used": 355,
+      "memory_tokens_used": 0,
+      "history_tokens_used": 0,
+      "chunks_included_count": 4,
+      "history_dropped_count": 0,
+      "memory_included_count": 0,
+      "initial_estimated_tokens": 1439
+    },
+    "conversation_id": "conv_3bf89ef3905a",
+    "response_preview": "Тариф Business сохраняет 100 версий файлов, а не по количеству дней. Это значит, что доступно 100 последних версий файла, независимо от того, сколько дней прошло с момента их создания. Для более точной информации о вашем тарифе и квотах используйте команду get_account. [version_history v1]",
+    "retrieval_events": [
+      {
+        "mode": "dense",
+        "query": "Business сохраняет сто дней истории файла?",
+        "stage": "initial_rag",
+        "top_k": 4,
+        "documents": [
+          {
+            "scope": "public",
+            "score": 0.549873,
+            "version": 1,
+            "chunk_id": "version_history:v1:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.549873,
+            "document_id": "version_history",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.441208,
+            "version": 1,
+            "chunk_id": "export_data:v1:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.441208,
+            "document_id": "export_data",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.426762,
+            "version": 1,
+            "chunk_id": "billing:v1:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.426762,
+            "document_id": "billing",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.4237,
+            "version": 1,
+            "chunk_id": "account_security:v1:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.4237,
+            "document_id": "account_security",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          }
+        ],
+        "duration_ms": 49.54,
+        "index_version": "multilingual-minilm-600-100-v1",
+        "applied_filters": {
+          "scope": "public",
+          "status": "current",
+          "namespace": "default"
+        },
+        "injection_guard": [
+          {
+            "version": 1,
+            "chunk_id": "version_history:v1:c0",
+            "document_id": "version_history",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "export_data:v1:c0",
+            "document_id": "export_data",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "billing:v1:c0",
+            "document_id": "billing",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "account_security:v1:c0",
+            "document_id": "account_security",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          }
+        ]
+      }
+    ]
+  }
+]

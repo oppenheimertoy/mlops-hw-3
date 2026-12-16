@@ -1,0 +1,221 @@
+[
+  {
+    "memory": {
+      "vector_error": null,
+      "vector_candidates": 0,
+      "verified_memories": [],
+      "filtered_stale_or_deleted": 0
+    },
+    "status": "completed",
+    "history": {
+      "dropped_messages": 0,
+      "included_messages": 0,
+      "total_completed_messages": 0
+    },
+    "metrics": {
+      "status": "completed",
+      "retries": 0,
+      "ttft_ms": 1049.21,
+      "cost_usd": 0.00063952,
+      "llm_calls": 1,
+      "error_code": null,
+      "tool_calls": 0,
+      "input_tokens": 2143,
+      "total_tokens": 2215,
+      "output_tokens": 72,
+      "config_version": "baseline-v1",
+      "llm_duration_ms": 3098.62,
+      "first_llm_ttft_ms": 951.9,
+      "local_overhead_ms": 97.39,
+      "tools_duration_ms": 0.0,
+      "total_duration_ms": 3196.01,
+      "retrieval_duration_ms": 48.73
+    },
+    "sources": [
+      {
+        "title": "Размер загружаемого файла",
+        "version": 2,
+        "document_id": "upload_limits"
+      },
+      {
+        "title": "Версии файлов",
+        "version": 1,
+        "document_id": "version_history"
+      },
+      {
+        "title": "Квота организации",
+        "version": 1,
+        "document_id": "storage_quota"
+      },
+      {
+        "title": "Ограничения API",
+        "version": 2,
+        "document_id": "api_limits"
+      }
+    ],
+    "identity": {
+      "role": "user",
+      "user_id": "alice",
+      "tenant_id": "aurora"
+    },
+    "proposal": null,
+    "trace_id": "1b498739419d4eaf8874f91bce431aa1",
+    "versions": {
+      "llm_mode": "openai_compatible",
+      "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+      "index_version": "multilingual-minilm-600-100-v1",
+      "config_version": "baseline-v1",
+      "corpus_version": "nimbusdesk-corpus-v1",
+      "prompt_version": "prompt-v2",
+      "retrieval_mode": "dense",
+      "agent_config_name": "baseline",
+      "tool_schema_version": "tools-v1"
+    },
+    "llm_calls": [
+      {
+        "step": 1,
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "status": "ok",
+        "retries": 0,
+        "cost_usd": 0.00063952,
+        "cost_basis": "estimated_gpu_time",
+        "duration_ms": 3098.62,
+        "llm_ttft_ms": 951.9,
+        "temperature": 0.0,
+        "input_tokens": 2143,
+        "output_tokens": 72,
+        "prompt_version": "prompt-v2",
+        "max_output_tokens": 600,
+        "token_count_source": "provider_usage",
+        "tool_calls_requested": []
+      }
+    ],
+    "namespace": "eval-baseline-a1-eval-01-f509d7",
+    "error_code": null,
+    "request_id": "req_55c6629ec79843",
+    "started_at": "2026-12-14T21:23:42.413936+00:00",
+    "tool_calls": [],
+    "finished_at": "2026-12-14T21:23:45.609931+00:00",
+    "user_message": "Пройдёт ли один файл 1025 МиБ на Team?",
+    "error_message": null,
+    "context_budget": {
+      "allocation_order": [
+        "system_prompt_and_tools",
+        "current_user_message",
+        "current_turn_tool_results",
+        "retrieved_knowledge_chunks",
+        "verified_user_memories",
+        "recent_completed_history"
+      ],
+      "max_input_tokens": 4096,
+      "chunks_tokens_used": 377,
+      "memory_tokens_used": 0,
+      "history_tokens_used": 0,
+      "chunks_included_count": 4,
+      "history_dropped_count": 0,
+      "memory_included_count": 0,
+      "initial_estimated_tokens": 1461
+    },
+    "conversation_id": "conv_57697305cbec",
+    "response_preview": "Файл размером 1025 МиБ превышает максимальный допустимый размер для тарифа Team, который составляет 1024 МиБ. Поэтому такой файл не сможет быть загружен. Для загрузки файлов такого размера вам потребуется перейти на тариф Business.",
+    "retrieval_events": [
+      {
+        "mode": "dense",
+        "query": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "stage": "initial_rag",
+        "top_k": 4,
+        "documents": [
+          {
+            "scope": "public",
+            "score": 0.641505,
+            "version": 2,
+            "chunk_id": "upload_limits:v2:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.641505,
+            "document_id": "upload_limits",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.624334,
+            "version": 1,
+            "chunk_id": "version_history:v1:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.624334,
+            "document_id": "version_history",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.550397,
+            "version": 1,
+            "chunk_id": "storage_quota:v1:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.550397,
+            "document_id": "storage_quota",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.541756,
+            "version": 2,
+            "chunk_id": "api_limits:v2:c0",
+            "bm25_score": 0.0,
+            "dense_score": 0.541756,
+            "document_id": "api_limits",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          }
+        ],
+        "duration_ms": 48.73,
+        "index_version": "multilingual-minilm-600-100-v1",
+        "applied_filters": {
+          "scope": "public",
+          "status": "current",
+          "namespace": "default"
+        },
+        "injection_guard": [
+          {
+            "version": 2,
+            "chunk_id": "upload_limits:v2:c0",
+            "document_id": "upload_limits",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "version_history:v1:c0",
+            "document_id": "version_history",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "storage_quota:v1:c0",
+            "document_id": "storage_quota",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 2,
+            "chunk_id": "api_limits:v2:c0",
+            "document_id": "api_limits",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          }
+        ]
+      }
+    ]
+  }
+]
