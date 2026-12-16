@@ -1,0 +1,64 @@
+config_version: "candidate-v1"
+description: "Candidate configuration: hybrid retrieval combining dense vectors (Qdrant) and lexical BM25 via Reciprocal Rank Fusion."
+prompt_version: "prompt-v2"
+tool_schema_version: "tools-v1"
+corpus_version: "nimbusdesk-corpus-v1"
+
+embedding:
+  model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  dimension: 384
+  query_prefix: ""
+  passage_prefix: ""
+
+chunking:
+  max_chars: 600
+  overlap_chars: 100
+  index_version: "multilingual-minilm-600-100-v1"
+
+retrieval:
+  mode: "hybrid"
+  top_k: 4
+  dense_candidates: 12
+  bm25_candidates: 12
+  rrf_k: 60
+  score_threshold: 0.0
+  enable_injection_guard: true
+
+memory:
+  top_k: 5
+  score_threshold: 0.25
+
+llm:
+  temperature: 0.0
+  seed: 42
+  max_output_tokens: 600
+  timeout_sec: 45.0
+  max_retries: 2
+  retry_backoff_base_sec: 1.0
+
+budgets:
+  max_llm_calls: 6
+  max_tool_calls: 6
+  max_repeated_tool_calls: 2
+  max_request_duration_sec: 90.0
+  max_input_tokens: 4096
+  max_user_message_chars: 4000
+  max_concurrent_requests: 12
+  context_allocation:
+    chunks_max_tokens: 1400
+    memory_max_tokens: 300
+    history_max_tokens: 800
+    tools_max_tokens: 900
+
+domain_api:
+  timeout_sec: 5.0
+  max_read_retries: 2
+
+pricing:
+  currency: "USD"
+  pricing_date: "2026-12-15"
+  pricing_source: "Vast.ai verified 1x RTX 4090 48GB VRAM instance ($0.743/hr)"
+  input_per_1m_tokens: 0.0
+  output_per_1m_tokens: 0.0
+  gpu_hourly_usd: 0.743
+  is_estimated: true

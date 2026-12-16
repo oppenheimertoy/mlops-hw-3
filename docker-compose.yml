@@ -1,0 +1,142 @@
+name: nimbusdesk-hw3
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nimbusdesk}
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus_dev_pass}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - nimbusdesk_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nimbus} -d ${POSTGRES_DB:-nimbusdesk}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - nimbusdesk_qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && echo -e \"GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  phoenix:
+    image: arizephoenix/phoenix:version-23.0.0
+    restart: unless-stopped
+    environment:
+      PHOENIX_WORKING_DIR: /phoenix-data
+    ports:
+      - "${PHOENIX_PORT:-6006}:6006"
+    volumes:
+      - nimbusdesk_phoenix_data:/phoenix-data
+
+  domain-api:
+    build:
+      context: .
+      dockerfile: services/domain_api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DOMAIN_DB_PATH: /data/domain_state.db
+      SERVICE_STATE_PATH: /app/data/service_state.json
+    ports:
+      - "${DOMAIN_API_PORT:-8081}:8081"
+    volumes:
+      - nimbusdesk_domain_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build:
+      context: .
+      dockerfile: services/agent_app/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      domain-api:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      LLM_MODE: ${LLM_MODE:-openai_compatible}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:8000/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT_INTERNAL: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-nimbusdesk}
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus_dev_pass}
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_API_URL: http://domain-api:8081
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://phoenix:6006/v1/traces
+      TOKEN_ALICE: ${TOKEN_ALICE:-tok_alice_aurora_user}
+      TOKEN_ANTON: ${TOKEN_ANTON:-tok_anton_aurora_user}
+      TOKEN_OLGA: ${TOKEN_OLGA:-tok_olga_aurora_operator}
+      TOKEN_BORIS: ${TOKEN_BORIS:-tok_boris_borealis_user}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data:ro
+      - ./tests:/app/tests:ro
+      - ./eval:/app/eval:ro
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  vllm:
+    image: vllm/vllm-openai:v0.35.0
+    profiles: ["vllm"]
+    restart: unless-stopped
+    environment:
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - "${VLLM_PORT:-8000}:8000"
+    command:
+      - "--model"
+      - "${VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "hermes"
+      - "--max-model-len"
+      - "8192"
+      - "--gpu-memory-utilization"
+      - "0.90"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  nimbusdesk_pg_data:
+    name: nimbusdesk_hw3_pg_data
+  nimbusdesk_qdrant_data:
+    name: nimbusdesk_hw3_qdrant_data
+  nimbusdesk_phoenix_data:
+    name: nimbusdesk_hw3_phoenix_data
+  nimbusdesk_domain_data:
+    name: nimbusdesk_hw3_domain_data

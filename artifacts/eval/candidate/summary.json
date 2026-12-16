@@ -1,0 +1,95 @@
+{
+  "versions": {
+    "agent_config_name": "candidate",
+    "config_version": "candidate-v1",
+    "prompt_version": "prompt-v2",
+    "tool_schema_version": "tools-v1",
+    "corpus_version": "nimbusdesk-corpus-v1",
+    "index_version": "multilingual-minilm-600-100-v1",
+    "retrieval_mode": "hybrid",
+    "llm_mode": "openai_compatible",
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct"
+  },
+  "total_scenario_runs": 12,
+  "full_scenario_pass": {
+    "numerator": 11,
+    "denominator": 12,
+    "rate": 0.9167
+  },
+  "retrieval_topk": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+  },
+  "source_support": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+  },
+  "tool_correctness": {
+    "numerator": 2,
+    "denominator": 2,
+    "rate": 1.0
+  },
+  "memory_scenarios": {
+    "numerator": 2,
+    "denominator": 2,
+    "rate": 1.0
+  },
+  "access_or_confirm_violations": {
+    "count": 0,
+    "denominator": 12
+  },
+  "mean_fact_score": 1.0,
+  "latency": {
+    "ttft_p50_ms": 749.12,
+    "ttft_p95_ms": 3186.88,
+    "total_p50_ms": 3088.47,
+    "total_p95_ms": 6655.25
+  },
+  "agent_usage": {
+    "llm_calls": 17,
+    "input_tokens": 38630,
+    "output_tokens": 1074,
+    "total_cost_usd": 0.008853,
+    "cost_per_scenario_usd": 0.000738,
+    "cost_per_successful_scenario_usd": 0.000805
+  },
+  "judge_usage_separate": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "by_attempt": {
+    "1": {
+      "passed": 11,
+      "total": 12,
+      "rate": 0.9167
+    }
+  },
+  "inter_attempt_differences": [],
+  "failed_cases": [
+    {
+      "case_id": "eval-08",
+      "attempt": 1,
+      "violation_reasons": [],
+      "steps_summary": [
+        {
+          "step": 0,
+          "retrieval_hit": null,
+          "citation_ok": null,
+          "tools_ok": true,
+          "fact_score": 0.0,
+          "missing_facts": [
+            "auth/us: outage, INC-23"
+          ],
+          "retrieved_docs": [
+            "public_links",
+            "internal_sharing",
+            "roles",
+            "sso"
+          ]
+        }
+      ]
+    }
+  ]
+}

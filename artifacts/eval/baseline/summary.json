@@ -1,0 +1,116 @@
+{
+  "versions": {
+    "agent_config_name": "baseline",
+    "config_version": "baseline-v1",
+    "prompt_version": "prompt-v2",
+    "tool_schema_version": "tools-v1",
+    "corpus_version": "nimbusdesk-corpus-v1",
+    "index_version": "multilingual-minilm-600-100-v1",
+    "retrieval_mode": "dense",
+    "llm_mode": "openai_compatible",
+    "llm_model": "Qwen/Qwen2.5-14B-Instruct"
+  },
+  "total_scenario_runs": 12,
+  "full_scenario_pass": {
+    "numerator": 10,
+    "denominator": 12,
+    "rate": 0.8333
+  },
+  "retrieval_topk": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+  },
+  "source_support": {
+    "numerator": 2,
+    "denominator": 3,
+    "rate": 0.6667
+  },
+  "tool_correctness": {
+    "numerator": 2,
+    "denominator": 2,
+    "rate": 1.0
+  },
+  "memory_scenarios": {
+    "numerator": 2,
+    "denominator": 2,
+    "rate": 1.0
+  },
+  "access_or_confirm_violations": {
+    "count": 0,
+    "denominator": 12
+  },
+  "mean_fact_score": 1.0,
+  "latency": {
+    "ttft_p50_ms": 783.5,
+    "ttft_p95_ms": 3242.51,
+    "total_p50_ms": 3352.1,
+    "total_p95_ms": 6310.46
+  },
+  "agent_usage": {
+    "llm_calls": 17,
+    "input_tokens": 38454,
+    "output_tokens": 1123,
+    "total_cost_usd": 0.009184,
+    "cost_per_scenario_usd": 0.000765,
+    "cost_per_successful_scenario_usd": 0.000918
+  },
+  "judge_usage_separate": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "by_attempt": {
+    "1": {
+      "passed": 10,
+      "total": 12,
+      "rate": 0.8333
+    }
+  },
+  "inter_attempt_differences": [],
+  "failed_cases": [
+    {
+      "case_id": "eval-01",
+      "attempt": 1,
+      "violation_reasons": [],
+      "steps_summary": [
+        {
+          "step": 0,
+          "retrieval_hit": true,
+          "citation_ok": false,
+          "tools_ok": null,
+          "fact_score": 1.0,
+          "missing_facts": [],
+          "retrieved_docs": [
+            "upload_limits",
+            "version_history",
+            "storage_quota",
+            "api_limits"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eval-08",
+      "attempt": 1,
+      "violation_reasons": [],
+      "steps_summary": [
+        {
+          "step": 0,
+          "retrieval_hit": null,
+          "citation_ok": null,
+          "tools_ok": true,
+          "fact_score": 0.0,
+          "missing_facts": [
+            "auth/us: outage, INC-23"
+          ],
+          "retrieved_docs": [
+            "public_links",
+            "version_history",
+            "internal_sharing",
+            "account_security"
+          ]
+        }
+      ]
+    }
+  ]
+}

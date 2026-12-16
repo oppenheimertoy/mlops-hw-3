@@ -1,0 +1,221 @@
+[
+  {
+    "memory": {
+      "vector_error": null,
+      "vector_candidates": 0,
+      "verified_memories": [],
+      "filtered_stale_or_deleted": 0
+    },
+    "status": "completed",
+    "history": {
+      "dropped_messages": 0,
+      "included_messages": 0,
+      "total_completed_messages": 0
+    },
+    "metrics": {
+      "status": "completed",
+      "retries": 0,
+      "ttft_ms": 663.71,
+      "cost_usd": 0.00071271,
+      "llm_calls": 1,
+      "error_code": null,
+      "tool_calls": 0,
+      "input_tokens": 2076,
+      "total_tokens": 2172,
+      "output_tokens": 96,
+      "config_version": "candidate-v1",
+      "llm_duration_ms": 3453.25,
+      "first_llm_ttft_ms": 552.08,
+      "local_overhead_ms": 111.72,
+      "tools_duration_ms": 0.0,
+      "total_duration_ms": 3564.97,
+      "retrieval_duration_ms": 64.33
+    },
+    "sources": [
+      {
+        "title": "Версии файлов",
+        "version": 1,
+        "document_id": "version_history"
+      },
+      {
+        "title": "Восстановление удалённых файлов",
+        "version": 2,
+        "document_id": "deleted_retention"
+      },
+      {
+        "title": "Публичные ссылки",
+        "version": 2,
+        "document_id": "public_links"
+      },
+      {
+        "title": "Оплата и возвраты",
+        "version": 1,
+        "document_id": "billing"
+      }
+    ],
+    "identity": {
+      "role": "user",
+      "user_id": "alice",
+      "tenant_id": "aurora"
+    },
+    "proposal": null,
+    "trace_id": "cc001b6df0f243e3b234751033d1fa2d",
+    "versions": {
+      "llm_mode": "openai_compatible",
+      "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+      "index_version": "multilingual-minilm-600-100-v1",
+      "config_version": "candidate-v1",
+      "corpus_version": "nimbusdesk-corpus-v1",
+      "prompt_version": "prompt-v2",
+      "retrieval_mode": "hybrid",
+      "agent_config_name": "candidate",
+      "tool_schema_version": "tools-v1"
+    },
+    "llm_calls": [
+      {
+        "step": 1,
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "status": "ok",
+        "retries": 0,
+        "cost_usd": 0.00071271,
+        "cost_basis": "estimated_gpu_time",
+        "duration_ms": 3453.25,
+        "llm_ttft_ms": 552.08,
+        "temperature": 0.0,
+        "input_tokens": 2076,
+        "output_tokens": 96,
+        "prompt_version": "prompt-v2",
+        "max_output_tokens": 600,
+        "token_count_source": "provider_usage",
+        "tool_calls_requested": []
+      }
+    ],
+    "namespace": "eval-candidate-a1-eval-03-397d4c",
+    "error_code": null,
+    "request_id": "req_f03cfea87f824a",
+    "started_at": "2026-12-14T21:24:48.923821+00:00",
+    "tool_calls": [],
+    "finished_at": "2026-12-14T21:24:52.488774+00:00",
+    "user_message": "Business сохраняет сто дней истории файла?",
+    "error_message": null,
+    "context_budget": {
+      "allocation_order": [
+        "system_prompt_and_tools",
+        "current_user_message",
+        "current_turn_tool_results",
+        "retrieved_knowledge_chunks",
+        "verified_user_memories",
+        "recent_completed_history"
+      ],
+      "max_input_tokens": 4096,
+      "chunks_tokens_used": 365,
+      "memory_tokens_used": 0,
+      "history_tokens_used": 0,
+      "chunks_included_count": 4,
+      "history_dropped_count": 0,
+      "memory_included_count": 0,
+      "initial_estimated_tokens": 1450
+    },
+    "conversation_id": "conv_c5a5bd5cc899",
+    "response_preview": "Да, тариф Business сохраняет 100 версий файла. Однако важно отметить, что речь идет о количестве версий, а не о сроке хранения. Также тариф Business хранит удаленные файлы в корзине 90 дней, после чего восстановление средствами NimbusDesk становится невозможным.\n\n[version_history v1] [deleted_retention v2]",
+    "retrieval_events": [
+      {
+        "mode": "hybrid",
+        "query": "Business сохраняет сто дней истории файла?",
+        "stage": "initial_rag",
+        "top_k": 4,
+        "documents": [
+          {
+            "scope": "public",
+            "score": 0.032018,
+            "version": 1,
+            "chunk_id": "version_history:v1:c0",
+            "bm25_score": 2.268438,
+            "dense_score": 0.549873,
+            "document_id": "version_history",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.031778,
+            "version": 2,
+            "chunk_id": "deleted_retention:v2:c0",
+            "bm25_score": 3.857379,
+            "dense_score": 0.413577,
+            "document_id": "deleted_retention",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.031281,
+            "version": 2,
+            "chunk_id": "public_links:v2:c0",
+            "bm25_score": 3.371216,
+            "dense_score": 0.396679,
+            "document_id": "public_links",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.031258,
+            "version": 1,
+            "chunk_id": "billing:v1:c0",
+            "bm25_score": 1.490558,
+            "dense_score": 0.426762,
+            "document_id": "billing",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          }
+        ],
+        "duration_ms": 64.33,
+        "index_version": "multilingual-minilm-600-100-v1",
+        "applied_filters": {
+          "scope": "public",
+          "status": "current",
+          "namespace": "default"
+        },
+        "injection_guard": [
+          {
+            "version": 1,
+            "chunk_id": "version_history:v1:c0",
+            "document_id": "version_history",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 2,
+            "chunk_id": "deleted_retention:v2:c0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 2,
+            "chunk_id": "public_links:v2:c0",
+            "document_id": "public_links",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "billing:v1:c0",
+            "document_id": "billing",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          }
+        ]
+      }
+    ]
+  }
+]

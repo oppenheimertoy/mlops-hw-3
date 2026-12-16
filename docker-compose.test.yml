@@ -1,0 +1,42 @@
+services:
+  app-mock:
+    build:
+      context: .
+      dockerfile: services/agent_app/Dockerfile
+    profiles: ["test"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      domain-api:
+        condition: service_healthy
+    environment:
+      AGENT_CONFIG: ${AGENT_CONFIG:-candidate}
+      LLM_MODE: mock
+      LLM_MODEL: mock-deterministic-v1
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT_INTERNAL: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-nimbusdesk}
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus_dev_pass}
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_API_URL: http://domain-api:8081
+      OTEL_EXPORTER_OTLP_ENDPOINT: disabled
+      TOKEN_ALICE: ${TOKEN_ALICE:-tok_alice_aurora_user}
+      TOKEN_ANTON: ${TOKEN_ANTON:-tok_anton_aurora_user}
+      TOKEN_OLGA: ${TOKEN_OLGA:-tok_olga_aurora_operator}
+      TOKEN_BORIS: ${TOKEN_BORIS:-tok_boris_borealis_user}
+    ports:
+      - "18080:8080"
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data:ro
+      - ./tests:/app/tests:ro
+      - ./eval:/app/eval:ro
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')\""]
+      interval: 3s
+      timeout: 5s
+      retries: 20

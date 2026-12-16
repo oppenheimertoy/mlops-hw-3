@@ -1,0 +1,279 @@
+[
+  {
+    "memory": {
+      "vector_error": null,
+      "vector_candidates": 0,
+      "verified_memories": [],
+      "filtered_stale_or_deleted": 0
+    },
+    "status": "completed",
+    "history": {
+      "dropped_messages": 0,
+      "included_messages": 0,
+      "total_completed_messages": 0
+    },
+    "metrics": {
+      "status": "completed",
+      "retries": 0,
+      "ttft_ms": 877.36,
+      "cost_usd": 0.00155415,
+      "llm_calls": 3,
+      "error_code": null,
+      "tool_calls": 2,
+      "input_tokens": 6466,
+      "total_tokens": 6645,
+      "output_tokens": 179,
+      "config_version": "candidate-v1",
+      "llm_duration_ms": 7530.21,
+      "first_llm_ttft_ms": 772.94,
+      "local_overhead_ms": 190.73,
+      "tools_duration_ms": 50.12,
+      "total_duration_ms": 7720.94,
+      "retrieval_duration_ms": 62.65
+    },
+    "sources": [
+      {
+        "title": "Публичные ссылки",
+        "version": 2,
+        "document_id": "public_links"
+      },
+      {
+        "title": "Доступ внутри организации",
+        "version": 1,
+        "document_id": "internal_sharing"
+      },
+      {
+        "title": "Роли в приложении",
+        "version": 1,
+        "document_id": "roles"
+      },
+      {
+        "title": "Единый вход",
+        "version": 1,
+        "document_id": "sso"
+      }
+    ],
+    "identity": {
+      "role": "user",
+      "user_id": "boris",
+      "tenant_id": "borealis"
+    },
+    "proposal": null,
+    "trace_id": "372e01708bf74018b5391dd57273195a",
+    "versions": {
+      "llm_mode": "openai_compatible",
+      "llm_model": "Qwen/Qwen2.5-14B-Instruct",
+      "index_version": "multilingual-minilm-600-100-v1",
+      "config_version": "candidate-v1",
+      "corpus_version": "nimbusdesk-corpus-v1",
+      "prompt_version": "prompt-v2",
+      "retrieval_mode": "hybrid",
+      "agent_config_name": "candidate",
+      "tool_schema_version": "tools-v1"
+    },
+    "llm_calls": [
+      {
+        "step": 1,
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "status": "ok",
+        "retries": 0,
+        "cost_usd": 0.00047255,
+        "cost_basis": "estimated_gpu_time",
+        "duration_ms": 2289.63,
+        "llm_ttft_ms": 772.94,
+        "temperature": 0.0,
+        "input_tokens": 2024,
+        "output_tokens": 51,
+        "prompt_version": "prompt-v2",
+        "max_output_tokens": 600,
+        "token_count_source": "provider_usage",
+        "tool_calls_requested": [
+          "get_account"
+        ]
+      },
+      {
+        "step": 2,
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "status": "ok",
+        "retries": 0,
+        "cost_usd": 0.00048849,
+        "cost_basis": "estimated_gpu_time",
+        "duration_ms": 2366.84,
+        "llm_ttft_ms": 574.54,
+        "temperature": 0.0,
+        "input_tokens": 2153,
+        "output_tokens": 60,
+        "prompt_version": "prompt-v2",
+        "max_output_tokens": 600,
+        "token_count_source": "provider_usage",
+        "tool_calls_requested": [
+          "get_service_status"
+        ]
+      },
+      {
+        "step": 3,
+        "model": "Qwen/Qwen2.5-14B-Instruct",
+        "status": "ok",
+        "retries": 0,
+        "cost_usd": 0.00059311,
+        "cost_basis": "estimated_gpu_time",
+        "duration_ms": 2873.74,
+        "llm_ttft_ms": 943.66,
+        "temperature": 0.0,
+        "input_tokens": 2289,
+        "output_tokens": 68,
+        "prompt_version": "prompt-v2",
+        "max_output_tokens": 600,
+        "token_count_source": "provider_usage",
+        "tool_calls_requested": []
+      }
+    ],
+    "namespace": "eval-candidate-a1-eval-08-d44a55",
+    "error_code": null,
+    "request_id": "req_fcafcd1800ed48",
+    "started_at": "2026-12-14T21:24:56.100974+00:00",
+    "tool_calls": [
+      {
+        "ok": true,
+        "status": "ok",
+        "arguments": {},
+        "tool_name": "get_account",
+        "error_code": null,
+        "duration_ms": 22.47
+      },
+      {
+        "ok": true,
+        "status": "ok",
+        "arguments": {
+          "region": "us",
+          "service_id": "auth"
+        },
+        "tool_name": "get_service_status",
+        "error_code": null,
+        "duration_ms": 27.65
+      }
+    ],
+    "finished_at": "2026-12-14T21:25:03.821901+00:00",
+    "user_message": "Сейчас вход в нашей организации вообще работает?",
+    "error_message": null,
+    "context_budget": {
+      "allocation_order": [
+        "system_prompt_and_tools",
+        "current_user_message",
+        "current_turn_tool_results",
+        "retrieved_knowledge_chunks",
+        "verified_user_memories",
+        "recent_completed_history"
+      ],
+      "max_input_tokens": 4096,
+      "chunks_tokens_used": 336,
+      "memory_tokens_used": 0,
+      "history_tokens_used": 0,
+      "chunks_included_count": 4,
+      "history_dropped_count": 0,
+      "memory_included_count": 0,
+      "initial_estimated_tokens": 1424
+    },
+    "conversation_id": "conv_4c3e282d95aa",
+    "response_preview": "Для проверки состояния аутентификации в вашей организации я сначала должен узнать регион вашего сервиса. Давайте проверим это.\nРегион вашей организации установлен как US. Теперь проверим текущее состояние аутентификации (auth) в этом регионе.\n\nВ настоящее время сервис аутентификации (входа) в вашем регионе (US) испытывает проблемы и находится в режиме сбоя. Восстановление продолжается. Если вам необходима дополнительная помощь, рекомендую создать обращение в поддержку.",
+    "retrieval_events": [
+      {
+        "mode": "hybrid",
+        "query": "Сейчас вход в нашей организации вообще работает?",
+        "stage": "initial_rag",
+        "top_k": 4,
+        "documents": [
+          {
+            "scope": "public",
+            "score": 0.032018,
+            "version": 2,
+            "chunk_id": "public_links:v2:c0",
+            "bm25_score": 1.000897,
+            "dense_score": 0.536187,
+            "document_id": "public_links",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.031746,
+            "version": 1,
+            "chunk_id": "internal_sharing:v1:c0",
+            "bm25_score": 1.509,
+            "dense_score": 0.498587,
+            "document_id": "internal_sharing",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.031054,
+            "version": 1,
+            "chunk_id": "roles:v1:c0",
+            "bm25_score": 1.509681,
+            "dense_score": 0.41914,
+            "document_id": "roles",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          },
+          {
+            "scope": "public",
+            "score": 0.030886,
+            "version": 1,
+            "chunk_id": "sso:v1:c0",
+            "bm25_score": 5.00632,
+            "dense_score": 0.406178,
+            "document_id": "sso",
+            "guard_action": "allowed",
+            "flagged_injection": false
+          }
+        ],
+        "duration_ms": 62.65,
+        "index_version": "multilingual-minilm-600-100-v1",
+        "applied_filters": {
+          "scope": "public",
+          "status": "current",
+          "namespace": "default"
+        },
+        "injection_guard": [
+          {
+            "version": 2,
+            "chunk_id": "public_links:v2:c0",
+            "document_id": "public_links",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "internal_sharing:v1:c0",
+            "document_id": "internal_sharing",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "roles:v1:c0",
+            "document_id": "roles",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          },
+          {
+            "version": 1,
+            "chunk_id": "sso:v1:c0",
+            "document_id": "sso",
+            "source_kind": "manual",
+            "guard_action": "allowed",
+            "matched_patterns": [],
+            "flagged_injection": false
+          }
+        ]
+      }
+    ]
+  }
+]
